@@ -6,7 +6,11 @@ shipped profile, builds the stack with the real ``rclpy`` and steps it at 20 Hz.
 ROS 2 is sourced and ``RUN_ROS_TESTS=1``:
 
     source /opt/ros/humble/setup.bash
-    RUN_ROS_TESTS=1 python -m pytest plugins/autodrive_roboracer/test/test_ros_smoke.py -q
+    PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 RUN_ROS_TESTS=1 \
+        python -m pytest plugins/autodrive_roboracer/test/test_ros_smoke.py -q
+
+PYTEST_DISABLE_PLUGIN_AUTOLOAD stops pytest from loading ROS's launch_testing plugin, which
+needs packages that AVLite's virtual environment does not have.
 """
 
 import math

@@ -96,7 +96,9 @@ python -m pytest -q ~/autodrive-roboracer/plugins/autodrive_roboracer/test
 ```
 
 Expected: `15 passed, 1 skipped`. The skipped test needs ROS 2; to run it too, use
-`source /opt/ros/humble/setup.bash` and put `RUN_ROS_TESTS=1` before the command.
+`source /opt/ros/humble/setup.bash` and put `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 RUN_ROS_TESTS=1`
+before the command (the first setting stops pytest from loading ROS's own test plugin, which
+fails inside the AVLite environment).
 
 ## 6. Start the simulator and its ROS 2 API
 
@@ -189,6 +191,7 @@ conservative simulator values, not measured limits of any real car.
 | The plugin is not in AVLite's lists | Check the link in step 3 (`ls ~/.local/share/avlite/plugins/autodrive_roboracer/__init__.py`) and that the profile lists it (step 4). |
 | The car does not move, log stays at `Actuator: stale or missing sensors/command` | No scan or odometry: check step 6 (`ros2 topic hz`), that the simulator is in Autonomous mode, and that every terminal uses the same `ROS_DOMAIN_ID`. |
 | `Actuator: another node publishes throttle` | Stop the other publisher (`ros2 topic info /autodrive/roboracer_1/throttle_command` shows it). |
+| AVLite runs in a Docker container and the bridge never gets a scan | Start that container with `--ipc host` (as the API container is). ROS 2 passes data through shared memory between processes on one machine, and without it only discovery works. |
 | `gap_preview_min_m ... is outside the lookahead bounds` | The controller runs in a profile made for a full-size car. Use the `autodrive_roboracer` profile, or set `c35_min_lookahead` and `c35_max_lookahead` for a small car. |
 | The car crashes at speed | Lower `c35_cruise_velocity`, or raise `clearance_margin_m` and `reaction_time_s`. |
 
@@ -201,12 +204,13 @@ rm ~/.config/avlite/autodrive_roboracer.yaml ~/.config/avlite/plugin_autodrive_r
 
 ## Tested with
 
-- **Steps 2 to 5:** done on a fresh `pip install avlite` (0.6.7, Python 3.12) with the plugin's
-  15 automated tests. These include AVLite building and stepping the full stack from the shipped
-  profile, with stand-in ROS modules.
-- **CI:** on every push, those tests run on Python 3.10 and 3.12. A real ROS 2 Humble test also
-  runs in the official `ros:humble-ros-base` container: AVLite drives a stand-in simulator node
-  through the real `rclpy`, and the throttle drops to zero on exit.
-- **Not yet repeated with this plugin:** a run against the Unity simulator (step 6 and 7). The
-  bridge's ROS code is adapted from this repository's own simulator bridge and actuator, which
-  have run there.
+- **All steps, 29 November 2026:** steps 2 to 7 were followed exactly in Ubuntu 22.04 with ROS 2
+  Humble (a container on Windows Docker Desktop, sharing the API's network and IPC), with a fresh
+  `pip install avlite` (0.6.7, Python 3.10) and the AutoDRIVE practice simulator on Windows. AVLite
+  drove 16 laps with no collision, about 14.3 s per lap, at up to about 2 m/s with control at
+  18.3 of 20 Hz. Ctrl+C ended AVLite within 2 s, and the car's speed and the simulator's throttle
+  went to zero.
+- **Tests:** all 16 plugin tests pass there with real ROS 2, including the real `rclpy` smoke
+  test. The 15 tests without ROS also pass on Windows with Python 3.12.
+- **CI:** on every push, the tests run on Python 3.10 and 3.12, and the ROS 2 test runs in the
+  official `ros:humble-ros-base` container.

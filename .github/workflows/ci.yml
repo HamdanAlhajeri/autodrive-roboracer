@@ -65,7 +65,9 @@ jobs:
         shell: bash
         run: |
           source /opt/ros/humble/setup.bash
-          RUN_ROS_TESTS=1 ROS_DOMAIN_ID=74 /opt/avlite-venv/bin/python -m pytest -q \
+          # ROS's own pytest plugin (launch_testing) needs packages the venv lacks.
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 RUN_ROS_TESTS=1 ROS_DOMAIN_ID=74 \
+            /opt/avlite-venv/bin/python -m pytest -q \
             plugins/autodrive_roboracer/test/test_ros_smoke.py
 
   unit-tests:
