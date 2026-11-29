@@ -12,6 +12,7 @@ Start with the root [README](../README.md) and [team contribution guide](../CONT
 | Build, select, test or roll back the custom track | [Sketch track](sketch-track.md) |
 | Replica of the RoboRacer IROS 2026 race track | [IROS 2026 track](iros2026-track.md) |
 | Measure acceleration and braking response | [Response measurements](response-measurements.md) |
+| Use this project as a plugin in your own AVLite (`pip install avlite`) | [AVLite plugin](avlite-plugin.md) |
 | Record, map, localize and race the Jetson car | [Jetson car](jetson.md) |
 | First day on the car: what to do, in order, with a person at the car | [First-day checklist](jetson-first-day-checklist.md) |
 | Prepare the final presentation: key ideas, results, likely questions, code map | [Presentation guide](presentation-guide.docx) |
