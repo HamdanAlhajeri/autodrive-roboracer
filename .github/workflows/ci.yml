@@ -28,10 +28,45 @@ jobs:
       - name: Install linters
         run: pip install flake8==7.1.2
 
-      - name: Lint controllers, bridge and Jetson integration
+      - name: Lint controllers, bridge, Jetson integration and the AVLite plugin
         run: >-
           flake8 src/my_team_racer/my_team_racer/racer_node.py src/avlite_autodrive
-          src/avlite_roboracer --select E,F,W --ignore E203,W503 --max-line-length=100
+          src/avlite_roboracer plugins --select E,F,W --ignore E203,W503 --max-line-length=100
+
+  avlite-plugin:
+    # The community plugin against the current AVLite release from PyPI, on the Python
+    # versions of ROS 2 Humble (3.10) and Jazzy (3.12). No ROS: the bridge uses stand-ins.
+    runs-on: ubuntu-22.04
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install "avlite>=0.6.7" pytest
+      - name: Plugin loading, controller, bridge and end-to-end tests
+        run: python -m pytest -q plugins/autodrive_roboracer/test
+
+  avlite-plugin-ros:
+    # The same plugin with real ROS 2 Humble: AVLite drives a stand-in simulator node.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    container: ros:humble-ros-base
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install AVLite into a virtual environment, as the plugin guide does
+        run: |
+          apt-get update && apt-get install -y --no-install-recommends python3-venv
+          python3 -m venv /opt/avlite-venv
+          /opt/avlite-venv/bin/pip install "avlite>=0.6.7" pytest
+      - name: Real rclpy smoke test
+        shell: bash
+        run: |
+          source /opt/ros/humble/setup.bash
+          RUN_ROS_TESTS=1 ROS_DOMAIN_ID=74 /opt/avlite-venv/bin/python -m pytest -q \
+            plugins/autodrive_roboracer/test/test_ros_smoke.py
 
   unit-tests:
     runs-on: ubuntu-22.04

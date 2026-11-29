@@ -61,6 +61,12 @@ supervisor refuses autonomous motion until commissioning measurements are entere
 See the [Jetson guide](docs/jetson.md) for the workflow, commands and outstanding
 validation.
 
+## Use it as an AVLite plugin
+
+The AutoDRIVE RoboRacer bridge and Follow the Gap controller are also packaged as an AVLite
+community plugin in [`plugins/autodrive_roboracer`](plugins/autodrive_roboracer). It works with
+a plain `pip install avlite`; see the [step-by-step plugin guide](docs/avlite-plugin.md).
+
 ## Start here
 
 New teammates: read [CONTRIBUTING](CONTRIBUTING.md). On Windows, install Git,
