@@ -1,6 +1,6 @@
 # First day on the car: checklist for the person at the car
 
-One page to follow at the car. It puts the steps from `HANDOVER.md` and `JETSON_STEPS.md` in the
+One page to follow at the car. It puts the car bring-up steps in the
 order you will do them, with what good looks like and when to stop. The car has never driven
 this software. Simulator speeds, gains and limits do not apply to it: start at 1.0 m/s or less.
 
@@ -103,4 +103,4 @@ One person holds the dead-man button; one has the emergency stop.
 - Wheel-odometry error: measure it later on a tape-measured straight (drive a known distance, compare `/odom`),
   because the simulator's odometry correction (scale 1.25) does not apply to this car.
 
-Details and the stop-reason table: `HANDOVER.md` sections 5 to 8.
+Details and the stop-reason table: [the Jetson guide](jetson.md#when-it-stops-reasons-and-what-to-do).

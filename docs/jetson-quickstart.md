@@ -23,8 +23,9 @@ step 6 pass, steps 7 and 8 below are one command, run with a person at the car h
 bash tools/car-run.sh --start-stack --laps 3 --race-seconds 60
 ```
 
-`HANDOVER.md` is the full runbook for an agent: how each profile value is measured and written
-(`python3 -m avlite_roboracer.profile_edit`), what to do when the car stops, and what to report back.
+How each profile value is measured and written (`python3 -m avlite_roboracer.profile_edit`) is in the
+[first-day checklist](jetson-first-day-checklist.md); what to do when the car stops is in
+[the Jetson guide](jetson.md#when-it-stops-reasons-and-what-to-do).
 
 ## Checklist
 

@@ -217,7 +217,7 @@ if [[ "$RACE_ONLY" != 1 ]]; then
         SENT_MOTION=""
         print_status
         if [[ "$STATE" != READY ]]; then
-            die 1 "mapping did not reach READY. The reason is listed above (also in $LOGDIR/run.log); see HANDOVER.md, section 'When it stops'."
+            die 1 "mapping did not reach READY. The reason is listed above (also in $LOGDIR/run.log); see docs/jetson.md, section 'When it stops'."
         fi
         note "map validated: the car is READY to race"
     fi

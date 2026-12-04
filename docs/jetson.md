@@ -284,6 +284,29 @@ holding the button.
 Each session's pose graph, map, RaceMap, plan and SLAM parameters are stored under
 `~/.local/share/avlite-roboracer/sessions/<session>/`.
 
+### When it stops: reasons and what to do
+
+The supervisor's `status` (`bash scripts/jetson/roboracer status`, or `--json`) lists `reasons`. Common ones:
+
+| Reason (as printed) | Meaning and what to do |
+| --- | --- |
+| `hardware profile not commissioned: ...` | a measurement is missing: see [the first-day checklist](jetson-first-day-checklist.md) |
+| `dead-man button released or joystick silent` | hold the button; check `deadman.button` and that `/joy` publishes |
+| `manual override engaged` | a joystick command on `/teleop`; let go, start again |
+| `LiDAR scans stale or missing` / `odometry stale or missing` | check the Hokuyo network and `vesc_to_odom`; `ros2 topic hz /scan /odom` |
+| `actuator process unavailable` / `actuator fault: ...` | the actuator node is not running or faulted; see `supervisor.log` |
+| `a SLAM process is already running; stop it first` | a leftover `slam_toolbox`; stop it, then retry |
+| `expected exactly one localization source ...` | two localizers; one just stopped can linger a few seconds (fixed to ignore ours for 15 s); wait and retry |
+| `mapping lap not confirmed within the travel limit` | the lap was not recognized: check the car actually completed a lap, the speed is not too low, and that LiDAR is not blocked; see `lap_detector.py` |
+| `mapping pose stale (...)` / `stale LiDAR or odometry` | a sensor or CPU stall; check load, USB and network |
+| `lost localization: ...` | the pose left its limits during mapping |
+| `car moved during finalization` | something pushed the car; start again |
+| finalize failure reasons (`finalize_failed`) | the map, plan or localization did not validate: read them, look at the map in `session_dir`, and see the map checks above |
+| `localization pose stale` / `car is outside the validated corridor` (racing) | ICP lost the pose or the car left the corridor; the planner stops on purpose |
+
+Every stop leaves the session folder (`status` shows `session_dir`) with the traces: `slam_trace.csv` (pose while mapping)
+and `icp_trace.csv` (pose while racing). Keep them: they are the data needed to diagnose the stop.
+
 ## Validation still required
 
 The automated tests cover false finish crossings, map rejections, premature and
