@@ -2,7 +2,9 @@
 
 This guide installs AVLite from PyPI, adds this repository's AVLite plugin, and drives the
 AutoDRIVE RoboRacer simulator with it. You do not need the rest of this repository: the plugin
-is the single folder [`plugins/autodrive_roboracer`](../plugins/autodrive_roboracer).
+is the folder [`plugins/autodrive_roboracer`](../plugins/autodrive_roboracer), and its
+recommended profile is [`autodrive_roboracer.yaml`](../autodrive_roboracer.yaml) at the
+repository root, where AVLite's plugin browser looks for it.
 
 The plugin adds two entries to AVLite's lists:
 
@@ -62,7 +64,7 @@ date with `git pull`; copy the folder instead if you prefer a fixed version.
 ## 4. Add the plugin's profile
 
 ```bash
-python -m avlite setting-cli import-profile ~/autodrive-roboracer/plugins/autodrive_roboracer/autodrive_roboracer.yaml
+python -m avlite setting-cli import-profile ~/autodrive-roboracer/autodrive_roboracer.yaml
 python -m avlite setting-cli validate --profile autodrive_roboracer
 ```
 

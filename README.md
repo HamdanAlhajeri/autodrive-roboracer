@@ -80,7 +80,7 @@ a plain `pip install avlite`; see the [step-by-step plugin guide](docs/avlite-pl
 | Simulator | The AutoDRIVE RoboRacer simulator in **Autonomous** mode, connected to `127.0.0.1:4567` |
 | Simulator ROS 2 API | Docker, to run this repository's `bridge` service (`docker compose -f docker-compose.avlite.yml up --build bridge`), which publishes `/autodrive/roboracer_1/*` |
 | Plugin folder | [`plugins/autodrive_roboracer`](plugins/autodrive_roboracer) linked or copied into `~/.local/share/avlite/plugins/` |
-| Profile | [`autodrive_roboracer.yaml`](plugins/autodrive_roboracer/autodrive_roboracer.yaml) imported with `python -m avlite setting-cli import-profile` |
+| Profile | [`autodrive_roboracer.yaml`](autodrive_roboracer.yaml) imported with `python -m avlite setting-cli import-profile` |
 
 At run time:
 

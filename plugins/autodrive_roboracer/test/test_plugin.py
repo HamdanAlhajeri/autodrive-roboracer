@@ -23,6 +23,8 @@ from avlite.c50_common.c52_world_sensor_datatypes import Lidar, SensorFrame  # n
 from avlite.c60_apps.c63_plugins import import_plugin_modules  # noqa: E402
 
 PLUGIN_DIR = Path(__file__).resolve().parents[1]
+# The registry looks for the recommended profile at the repository root.
+PROFILE = PLUGIN_DIR.parents[1] / "autodrive_roboracer.yaml"
 PACKAGE = "avlite.plugins.autodrive_roboracer"
 
 
@@ -76,14 +78,14 @@ def car_profile(monkeypatch):
     """Apply the shipped profile's c30_control values, as AVLite does when it loads it."""
     import yaml
     from avlite.c30_control.c39_settings import ControlSettings
-    profile = yaml.safe_load((PLUGIN_DIR / "autodrive_roboracer.yaml").read_text(encoding="utf-8"))
+    profile = yaml.safe_load(PROFILE.read_text(encoding="utf-8"))
     for key, value in profile["c30_control"].items():
         monkeypatch.setattr(ControlSettings, key, value)
 
 
 def test_profile_selects_the_plugin_and_a_small_car():
     import yaml
-    profile = yaml.safe_load((PLUGIN_DIR / "autodrive_roboracer.yaml").read_text(encoding="utf-8"))
+    profile = yaml.safe_load(PROFILE.read_text(encoding="utf-8"))
     execution = profile["c40_execution"]
     assert execution["c40_bridge"] == "AutoDRIVERoboRacerBridge"
     assert execution["c40_controller"] == "AutoDRIVEFollowTheGap"
@@ -300,7 +302,7 @@ def test_avlite_runs_the_shipped_profile_end_to_end(plugin, tmp_path, monkeypatc
     config, plugins = tmp_path / "config", tmp_path / "plugins"
     config.mkdir()
     shutil.copytree(PLUGIN_DIR, plugins / "autodrive_roboracer")
-    shutil.copy(PLUGIN_DIR / "autodrive_roboracer.yaml", config / "autodrive_roboracer.yaml")
+    shutil.copy(PROFILE, config / "autodrive_roboracer.yaml")
     monkeypatch.setenv("AVLITE_CONFIG_DIR", str(config))
     monkeypatch.setenv("AVLITE_PLUGINS_DIR", str(plugins))
     mods, node = ros_modules()

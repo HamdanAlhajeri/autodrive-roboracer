@@ -8,8 +8,9 @@ race car) with AVLite over ROS 2.
 | `AutoDRIVERoboRacerBridge` | Bridge | Reads the simulator's LiDAR and odometry, and turns AVLite's steering and acceleration into the simulator's throttle and steering commands |
 | `AutoDRIVEFollowTheGap` | Controller | Follow the Gap for a small car: steers into the widest opening and limits speed by curvature and stopping distance |
 
-The profile `autodrive_roboracer.yaml` selects both, sets the car's geometry and runs the stack
-at 20 Hz. The simulator's pose is used as ground truth, so no map is needed.
+The profile `autodrive_roboracer.yaml` at the repository root selects both, sets the car's
+geometry and runs the stack at 20 Hz. AVLite offers to add it after installing. The simulator's
+pose is used as ground truth, so no map is needed.
 
 **Needs:** AVLite 0.6.7 or later, ROS 2 (Humble or Jazzy) under `/opt/ros`, and the AutoDRIVE
 RoboRacer simulator with its ROS 2 API.

@@ -34,6 +34,8 @@ from sensor_msgs.msg import LaserScan  # noqa: E402
 from std_msgs.msg import Float32  # noqa: E402
 
 PLUGIN_DIR = Path(__file__).resolve().parents[1]
+# The registry looks for the recommended profile at the repository root.
+PROFILE = PLUGIN_DIR.parents[1] / "autodrive_roboracer.yaml"
 PREFIX = "/autodrive/roboracer_1"
 
 
@@ -83,7 +85,7 @@ def avlite_home(tmp_path, monkeypatch):
     config, plugins = tmp_path / "config", tmp_path / "plugins"
     config.mkdir()
     shutil.copytree(PLUGIN_DIR, plugins / "autodrive_roboracer")
-    shutil.copy(PLUGIN_DIR / "autodrive_roboracer.yaml", config / "autodrive_roboracer.yaml")
+    shutil.copy(PROFILE, config / "autodrive_roboracer.yaml")
     monkeypatch.setenv("AVLITE_CONFIG_DIR", str(config))
     monkeypatch.setenv("AVLITE_PLUGINS_DIR", str(plugins))
 
