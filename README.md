@@ -67,6 +67,35 @@ The AutoDRIVE RoboRacer bridge and Follow the Gap controller are also packaged a
 community plugin in [`plugins/autodrive_roboracer`](plugins/autodrive_roboracer). It works with
 a plain `pip install avlite`; see the [step-by-step plugin guide](docs/avlite-plugin.md).
 
+### Requirements
+
+| Requirement | Details |
+| --- | --- |
+| Operating system and ROS 2 | Ubuntu 22.04 with ROS 2 Humble, or Ubuntu 24.04 with ROS 2 Jazzy, installed under `/opt/ros` (`ros-<distro>-ros-base` is enough) |
+| Python | The system `python3` that ROS 2 was built for (3.10 on Humble, 3.12 on Jazzy), in a virtual environment. AVLite loads `rclpy` into the same Python. |
+| System packages | `python3-venv` and `git`; `python3-tk` only for AVLite's window |
+| AVLite | 0.6.7 or later from PyPI (`pip install avlite`) |
+| Extra Python package | `rich`, for AVLite's terminal mode (`avlite headless`); `pip install avlite` does not install it |
+| ROS 2 messages | `rclpy`, `sensor_msgs`, `nav_msgs` and `std_msgs`, all part of `ros-base` |
+| Simulator | The AutoDRIVE RoboRacer simulator in **Autonomous** mode, connected to `127.0.0.1:4567` |
+| Simulator ROS 2 API | Docker, to run this repository's `bridge` service (`docker compose -f docker-compose.avlite.yml up --build bridge`), which publishes `/autodrive/roboracer_1/*` |
+| Plugin folder | [`plugins/autodrive_roboracer`](plugins/autodrive_roboracer) linked or copied into `~/.local/share/avlite/plugins/` |
+| Profile | [`autodrive_roboracer.yaml`](plugins/autodrive_roboracer/autodrive_roboracer.yaml) imported with `python -m avlite setting-cli import-profile` |
+
+At run time:
+
+- Every terminal and container uses the same `ROS_DOMAIN_ID`.
+- An AVLite container is started with `--ipc host`. Without it, ROS 2 discovery works but no
+  data arrives.
+- No other node publishes throttle. Keep this repository's own `actuator` and `avlite`
+  services stopped; otherwise the plugin sends zero throttle until the other publisher stops.
+- A person watches the simulator, ready to reset it. The defaults cap the car at 2.5 m/s and
+  20% throttle.
+
+The plugin does not need a map, because it uses the simulator's odometry as ground truth.
+The mapped planner, wheel-odometry localization and the Jetson hardware stack are not part of
+the plugin. They run only through this repository's own runner.
+
 ## Start here
 
 New teammates: read [CONTRIBUTING](CONTRIBUTING.md). On Windows, install Git,
